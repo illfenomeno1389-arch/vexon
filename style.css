@@ -1067,3 +1067,19 @@ html[dir="ltr"] .source-arrow {
         flex-direction: column;
     }
 }
+
+/* Eight selectable color themes */
+.theme-picker-label{color:var(--muted);font-size:12px;white-space:nowrap}
+.theme-select{max-width:150px;min-height:42px;padding:0 10px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;outline:none;cursor:pointer}
+.theme-select:focus{border-color:var(--accent)}
+.theme-select option{background:var(--surface);color:var(--text)}
+body.theme-midnight{--background:#080b12;--surface:#101621;--surface-light:#192638;--card-bg:#111824;--text:#f2f5fa;--muted:#8b97a9;--accent:#00d9ff;--accent-secondary:#7865ff;--border:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.28);--header-bg:rgba(8,11,18,.9)}
+body.theme-cyber{--background:#0b0614;--surface:#160d25;--surface-light:#24143a;--card-bg:#180e29;--text:#fff3ff;--muted:#b7a3ca;--accent:#e34dff;--accent-secondary:#7d5cff;--border:rgba(227,77,255,.18);--shadow:rgba(0,0,0,.35);--header-bg:rgba(11,6,20,.91)}
+body.theme-emerald{--background:#06120f;--surface:#0d211a;--surface-light:#173629;--card-bg:#10251d;--text:#effff5;--muted:#9bb9a8;--accent:#37e69a;--accent-secondary:#b1ed65;--border:rgba(55,230,154,.17);--shadow:rgba(0,0,0,.3);--header-bg:rgba(6,18,15,.92)}
+body.theme-crimson{--background:#15080c;--surface:#261017;--surface-light:#3a1822;--card-bg:#2a1119;--text:#fff2f3;--muted:#c5a0a8;--accent:#ff4568;--accent-secondary:#ff9b63;--border:rgba(255,69,104,.18);--shadow:rgba(0,0,0,.34);--header-bg:rgba(21,8,12,.92)}
+body.theme-sunset{--background:#170d13;--surface:#29151d;--surface-light:#40202a;--card-bg:#2b171f;--text:#fff4e9;--muted:#c9a99a;--accent:#ff9a52;--accent-secondary:#ff5478;--border:rgba(255,154,82,.18);--shadow:rgba(0,0,0,.3);--header-bg:rgba(23,13,19,.92)}
+body.theme-ocean{--background:#06121b;--surface:#0b202d;--surface-light:#123447;--card-bg:#0d2432;--text:#eefaff;--muted:#9ab8c6;--accent:#35c9ff;--accent-secondary:#398bff;--border:rgba(53,201,255,.18);--shadow:rgba(0,0,0,.32);--header-bg:rgba(6,18,27,.92)}
+body.theme-gold{--background:#141109;--surface:#241e10;--surface-light:#393019;--card-bg:#282111;--text:#fff9e8;--muted:#c0b38b;--accent:#f4c542;--accent-secondary:#f08b35;--border:rgba(244,197,66,.2);--shadow:rgba(0,0,0,.32);--header-bg:rgba(20,17,9,.92)}
+body.theme-light{--background:#f3f6fb;--surface:#fff;--surface-light:#e8eef7;--card-bg:#fff;--text:#172235;--muted:#65748b;--accent:#1769e0;--accent-secondary:#7355d9;--border:rgba(23,34,53,.13);--shadow:rgba(23,34,53,.09);--header-bg:rgba(255,255,255,.91)}
+body.theme-light .primary-button,body.theme-light .category-button.active{color:#fff}
+@media(max-width:650px){.theme-picker-label{display:none}.theme-select{max-width:112px;min-height:37px;font-size:11px}}
