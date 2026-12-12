@@ -926,23 +926,21 @@ document.addEventListener("DOMContentLoaded", function () {
     // 19. دکمه تغییر تم
     // ==========================================
 
-    themeBtn.addEventListener(
-        "click",
-        function () {
-
-            changeTheme(
-                currentTheme === "dark"
-                    ? "neon"
-                    : "dark"
-            );
-        }
-    );
+    themeBtn.addEventListener("click", function () {
+        const themes = ["midnight", "cyber", "emerald", "crimson", "sunset", "ocean", "gold", "light"];
+        const nextTheme = (themes.indexOf(currentTheme) + 1) % themes.length;
+        changeTheme(themes[nextTheme]);
+    });
 
     // ==========================================
     // 20. جست‌وجوی اخبار
     // ==========================================
 
-    themeSelect.addEventListener("change", function () {\n        changeTheme(themeSelect.value);\n    });\n\n    searchInput.addEventListener(
+    themeSelect.addEventListener("change", function () {
+        changeTheme(themeSelect.value);
+    });
+
+    searchInput.addEventListener(
         "input",
         renderNews
     );
@@ -999,10 +997,7 @@ document.addEventListener("DOMContentLoaded", function () {
         currentLanguage = "fa";
     }
 
-    if (
-        currentTheme !== "dark" &&
-        currentTheme !== "neon"
-    ) {
+    if (!["midnight", "cyber", "emerald", "crimson", "sunset", "ocean", "gold", "light"].includes(currentTheme)) {
         currentTheme = "midnight";
     }
 
