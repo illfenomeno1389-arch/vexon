@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const languageBtn = document.getElementById("languageBtn");
     const themeBtn = document.getElementById("themeBtn");
+    const themeSelect = document.getElementById("themeSelect");
     const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
     const newsContainer = document.getElementById("newsContainer");
@@ -47,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
         localStorage.getItem("vexon-language") || "fa";
 
     let currentTheme =
-        localStorage.getItem("vexon-theme") || "dark";
+        localStorage.getItem("vexon-theme") || "midnight";
 
     let selectedCategory = "all";
 
@@ -432,33 +433,14 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==========================================
 
     function changeTheme(theme) {
-
-        currentTheme = theme;
-
-        document.body.classList.toggle(
-            "neon-mode",
-            theme === "neon"
-        );
-
-        themeBtn.textContent =
-            theme === "neon" ? "☾" : "☀";
-
-        themeBtn.setAttribute(
-            "aria-label",
-            currentLanguage === "fa"
-                ? "تغییر حالت نمایش"
-                : "Toggle appearance"
-        );
-
-        localStorage.setItem(
-            "vexon-theme",
-            theme
-        );
+        const allowed = ["midnight","cyber","emerald","crimson","sunset","ocean","gold","light"];
+        currentTheme = allowed.includes(theme) ? theme : "midnight";
+        document.body.classList.remove(...allowed.map(name => "theme-" + name), "neon-mode");
+        document.body.classList.add("theme-" + currentTheme);
+        themeSelect.value = currentTheme;
+        themeBtn.textContent = currentTheme === "light" ? "☀" : "◐";
+        localStorage.setItem("vexon-theme", currentTheme);
     }
-
-    // ==========================================
-    // 13. به‌روزرسانی پیام وضعیت
-    // ==========================================
 
     function updateStatusLanguage() {
 
@@ -1021,7 +1003,7 @@ document.addEventListener("DOMContentLoaded", function () {
         currentTheme !== "dark" &&
         currentTheme !== "neon"
     ) {
-        currentTheme = "dark";
+        currentTheme = "midnight";
     }
 
     changeLanguage(currentLanguage);
