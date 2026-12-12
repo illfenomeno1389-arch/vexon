@@ -942,7 +942,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // 20. جست‌وجوی اخبار
     // ==========================================
 
-    searchInput.addEventListener(
+    themeSelect.addEventListener("change", function () {\n        changeTheme(themeSelect.value);\n    });\n\n    searchInput.addEventListener(
         "input",
         renderNews
     );
