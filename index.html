@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta name="google-site-verification" content="UhN_q2dBUBCsURZyVGiFuHjDickxa1HJZu5wqPmrsUk" />
     <meta charset="UTF-8">
@@ -34,43 +34,37 @@
         VEX<span>ON</span>
     </a>
     <nav class="navigation">
-        <a href="#home" data-fa="خانه" data-en="Home">خانه</a>
-        <a href="#news" data-fa="اخبار" data-en="News">اخبار</a>
-        <a href="#sources" data-fa="منابع" data-en="Sources">منابع</a>
+        <a href="#home" data-en="Home">Home</a>
+        <a href="#news" data-en="News">News</a>
+        <a href="#sources" data-en="Sources">Sources</a>
     </nav>
     <div class="header-actions">
-        <button id="languageBtn" class="icon-button" type="button">EN</button>
+        
         <button id="themeBtn" class="icon-button" type="button" aria-label="تغییر تم">◐</button>
-            <label class="theme-picker-label" for="themeSelect" data-fa="تم" data-en="Theme">تم</label>
+            <label class="theme-picker-label" for="themeSelect" data-en="Theme">Theme</label>
             <select id="themeSelect" class="theme-select" aria-label="انتخاب تم">
-                <option value="midnight" data-fa="آبی نیمه‌شب" data-en="Midnight Blue">آبی نیمه‌شب</option><option value="cyber" data-fa="سایبر بنفش" data-en="Cyber Purple">سایبر بنفش</option><option value="emerald" data-fa="زمردی" data-en="Emerald">زمردی</option><option value="crimson" data-fa="قرمز نئونی" data-en="Crimson">قرمز نئونی</option><option value="sunset" data-fa="غروب" data-en="Sunset">غروب</option><option value="ocean" data-fa="اقیانوسی" data-en="Ocean">اقیانوسی</option><option value="gold" data-fa="طلایی" data-en="Gold">طلایی</option><option value="light" data-fa="روشن" data-en="Light">روشن</option>
+                <option value="midnight" data-en="Midnight Blue">Midnight Blue</option><option value="cyber" data-en="Cyber Purple">Cyber Purple</option><option value="emerald" data-en="Emerald">Emerald</option><option value="crimson" data-en="Crimson">Crimson</option><option value="sunset" data-en="Sunset">Sunset</option><option value="ocean" data-en="Ocean">Ocean</option><option value="gold" data-en="Gold">Gold</option><option value="light" data-en="Light">Light</option>
             </select>
     </div>
 </header>
 
 <!-- بخش اصلی -->
 <main>
-    <section class="hero" id="home" dir="rtl">
-        <div class="hero-content" dir="rtl">
+    <section class="hero" id="home" dir="ltr">
+        <div class="hero-content" dir="ltr">
             <div class="live-label">
                 <span class="live-dot"></span>
-                <span data-fa="دنیای بازی، لحظه‌به‌لحظه" data-en="Gaming, Up to Date">
-                    دنیای بازی، لحظه‌به‌لحظه
-                </span>
+                <span data-en="Gaming, Up to Date">Gaming, Up to Date</span>
             </div>
 
-            <h1><span data-fa="The World of Gaming" data-en="The World of Gaming">The World of Gaming</span></h1>
+            <h1><span data-en="The World of Gaming">The World of Gaming</span></h1>
 
-            <p data-fa="جدیدترین خبرها، اتفاقات و اطلاعات دنیای بازی را دنبال کن."
-               data-en="Discover the latest gaming news, updates and stories.">
-                جدیدترین خبرها، اتفاقات و اطلاعات دنیای بازی را دنبال کن.
-            </p>
+            <p
+               data-en="Discover the latest gaming news, updates and stories.">Discover the latest gaming news, updates and stories.</p>
 
             <a href="#news" class="primary-button"
-               data-fa="مشاهده آخرین اخبار ←"
-               data-en="Explore Latest News →">
-                مشاهده آخرین اخبار ←
-            </a>
+              
+               data-en="Explore Latest News →">Explore Latest News →</a>
         </div>
 
         <a class="scroll-cue" href="#news" aria-label="Scroll to news"><span></span></a>
@@ -86,22 +80,16 @@
     <section class="news-section" id="news">
         <div class="section-heading">
             <div>
-                <span class="section-kicker" data-fa="تازه‌های دنیای گیم" data-en="THE LATEST">
-                    تازه‌های دنیای گیم
-                </span>
-                <h2 data-fa="آخرین اخبار بازی‌ها" data-en="Latest Gaming News">
-                    آخرین اخبار بازی‌ها
-                </h2>
+                <span class="section-kicker" data-en="THE LATEST">THE LATEST</span>
+                <h2 data-en="Latest Gaming News">Latest Gaming News</h2>
                 <p class="section-description"
-                   data-fa="خبرهای جدید از منابع خبری بازی‌ها"
-                   data-en="Fresh stories from gaming news sources">
-                    خبرهای جدید از منابع خبری بازی‌ها
-                </p>
+                  
+                   data-en="Fresh stories from gaming news sources">Fresh stories from gaming news sources</p>
             </div>
 
             <button id="refreshBtn" class="refresh-button" type="button">
                 <span class="refresh-icon">↻</span>
-                <span data-fa="به‌روزرسانی" data-en="Refresh">به‌روزرسانی</span>
+                <span data-en="Refresh">Refresh</span>
             </button>
         </div>
 
@@ -111,8 +99,8 @@
             <input
                 type="search"
                 id="searchInput"
-                placeholder="جست‌وجو در اخبار..."
-                data-placeholder-fa="جست‌وجو در اخبار..."
+                placeholder="Search gaming news..."
+                
                 data-placeholder-en="Search gaming news..."
                 autocomplete="off"
             >
@@ -120,70 +108,49 @@
 
         <!-- فیلتر دسته‌ها -->
         <div class="category-list">
-            <button class="category-button active" data-category="all"
-                    data-fa="همه اخبار" data-en="All News" type="button">
-                همه اخبار
-            </button>
-            <button class="category-button" data-category="gta"
-                    data-fa="GTA" data-en="GTA" type="button">GTA</button>
-            <button class="category-button" data-category="playstation"
-                    data-fa="پلی‌استیشن" data-en="PlayStation" type="button">
-                پلی‌استیشن
-            </button>
-            <button class="category-button" data-category="xbox"
-                    data-fa="ایکس‌باکس" data-en="Xbox" type="button">
-                ایکس‌باکس
-            </button>
-            <button class="category-button" data-category="pc"
-                    data-fa="کامپیوتر" data-en="PC Gaming" type="button">
-                کامپیوتر
-            </button>
+            <button class="category-button active" data-category="all" type="button">All News</button>
+            <button class="category-button" data-category="releases" type="button">New Releases</button>
+            <button class="category-button" data-category="updates" type="button">Updates & DLC</button>
+            <button class="category-button" data-category="reviews" type="button">Reviews</button>
+            <button class="category-button" data-category="consoles" type="button">Consoles</button>
+            <button class="category-button" data-category="action" type="button">Action & Adventure</button>
+            <button class="category-button" data-category="industry" type="button">Industry</button>
         </div>
 
         <!-- وضعیت دریافت اخبار -->
         <div id="newsStatus" class="news-status" role="status">
-            در حال دریافت جدیدترین اخبار...
+            Loading the latest gaming news...
         </div>
 
         <!-- خبرهای خودکار -->
         <div id="newsContainer" class="news-grid">
             <div class="loading-card">
                 <div class="loading-spinner"></div>
-                <p data-fa="در حال دریافت اخبار..." data-en="Loading news...">
-                    در حال دریافت اخبار...
-                </p>
+                <p data-en="Loading news...">Loading news...</p>
             </div>
         </div>
 
         <!-- پیام خالی بودن جست‌وجو -->
         <div id="noResults" class="no-results" hidden>
             <div class="empty-symbol">⌕</div>
-            <h3 data-fa="خبری پیدا نشد" data-en="No news found">خبری پیدا نشد</h3>
-            <p data-fa="عبارت دیگری را جست‌وجو کن."
-               data-en="Try another search term.">
-                عبارت دیگری را جست‌وجو کن.
-            </p>
+            <h3 data-en="No news found">No news found</h3>
+            <p
+               data-en="Try another search term.">Try another search term.</p>
         </div>
     </section>
 
     <!-- منابع خبری -->
     <section class="sources-section" id="sources">
-        <span class="section-kicker" data-fa="منابع خبری" data-en="NEWS SOURCES">
-            منابع خبری
-        </span>
-        <h2 data-fa="خبرها از کجا می‌آیند؟" data-en="Where Do the Stories Come From?">
-            خبرها از کجا می‌آیند؟
-        </h2>
+        <span class="section-kicker" data-en="NEWS SOURCES">NEWS SOURCES</span>
+        <h2 data-en="Where Do the Stories Come From?">Where Do the Stories Come From?</h2>
 
         <div class="sources-grid">
             <a href="https://www.ign.com/" target="_blank"
                rel="noopener noreferrer" class="source-card">
                 <span class="source-number">01</span>
                 <h3>IGN</h3>
-                <p data-fa="اخبار، نقد و بررسی بازی‌ها"
-                   data-en="Gaming news and reviews">
-                    اخبار، نقد و بررسی بازی‌ها
-                </p>
+                <p
+                   data-en="Gaming news and reviews">Gaming news and reviews</p>
                 <span class="source-arrow">↗</span>
             </a>
 
@@ -191,9 +158,7 @@
                rel="noopener noreferrer" class="source-card">
                 <span class="source-number">02</span>
                 <h3>The Verge</h3>
-                <p data-fa="بازی‌ها و فناوری" data-en="Gaming and technology">
-                    بازی‌ها و فناوری
-                </p>
+                <p data-en="Gaming and technology">Gaming and technology</p>
                 <span class="source-arrow">↗</span>
             </a>
 
@@ -201,9 +166,7 @@
                rel="noopener noreferrer" class="source-card">
                 <span class="source-number">03</span>
                 <h3>PC Gamer</h3>
-                <p data-fa="اخبار بازی‌های کامپیوتری" data-en="PC gaming news">
-                    اخبار بازی‌های کامپیوتری
-                </p>
+                <p data-en="PC gaming news">PC gaming news</p>
                 <span class="source-arrow">↗</span>
             </a>
         </div>
@@ -213,10 +176,8 @@
 <!-- پایین سایت -->
 <footer class="footer">
     <a href="#home" class="logo">VEX<span>ON</span></a>
-    <p data-fa="دنیای بازی‌ها، همیشه به‌روز."
-       data-en="Your world of gaming, always updated.">
-        دنیای بازی‌ها، همیشه به‌روز.
-    </p>
+    <p
+       data-en="Your world of gaming, always updated.">Your world of gaming, always updated.</p>
     <span class="copyright">© 2026 VEXON</span>
 </footer>
 
