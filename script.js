@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // 2. تنظیمات اولیه
     // ==========================================
 
-    const currentLanguage = "en";
+    let currentLanguage = localStorage.getItem("vexon-language") === "fa" ? "fa" : "en";
 
     let currentTheme =
         localStorage.getItem("vexon-theme") || "midnight";
@@ -239,3 +239,101 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 ;
+    const labels = {
+        Home:"خانه", News:"اخبار", Sources:"منابع", Theme:"پوسته",
+        "Midnight Blue":"آبی تیره", "Cyber Purple":"بنفش سایبری",
+        "The World of Gaming":"دنیای بازی‌ها", "THE LATEST":"جدیدترین‌ها",
+        "Latest Gaming News":"آخرین اخبار بازی‌ها",
+        "Fresh stories from gaming news sources":"تازه‌ترین خبرها از منابع بازی",
+        Refresh:"تازه‌سازی", "All News":"همه اخبار", "New Releases":"عرضه‌های جدید",
+        "Updates & DLC":"آپدیت و بسته‌های الحاقی", Reviews:"نقد و بررسی",
+        Consoles:"کنسول‌ها", "Action & Adventure":"اکشن و ماجراجویی", Industry:"صنعت بازی",
+        "NEWS SOURCES":"منابع خبری", "Where Do the Stories Come From?":"خبرها از کجا می‌آیند؟",
+        "Gaming news and reviews":"اخبار و نقد بازی", "Gaming and technology":"بازی و فناوری",
+        "PC gaming news":"اخبار بازی‌های رایانه‌ای", "No news found":"خبری پیدا نشد",
+        "Try another search term.":"عبارت دیگری را امتحان کنید.",
+        "Your world of gaming, always updated.":"دنیای بازی‌ها، همیشه به‌روز."
+    };
+    document.querySelectorAll("[data-en]").forEach(el => el.dataset.original = el.dataset.en);
+    function applyLanguage() {
+        const fa = currentLanguage === "fa";
+        document.documentElement.lang = currentLanguage;
+        document.documentElement.dir = fa ? "rtl" : "ltr";
+        document.querySelectorAll("[data-en], .category-button").forEach(el => {
+            if (!el.dataset.original) el.dataset.original = el.textContent.trim();
+            const en = el.dataset.original;
+            el.textContent = fa ? (labels[en] || en) : en;
+        });
+        document.querySelectorAll("#home, .hero-content").forEach(el => el.dir = currentLanguage === "fa" ? "rtl" : "ltr");
+        searchInput.placeholder = fa ? "جست‌وجوی اخبار بازی..." : "Search gaming news...";
+        document.getElementById("languageSelect").value = currentLanguage;
+        render();
+    }
+    function render() {
+        const query = searchInput.value.trim().toLowerCase();
+        const filtered = allNews.filter(n => (selectedCategory === "all" || n.category === selectedCategory) && (n.title+" "+n.description+" "+n.source).toLowerCase().includes(query));
+        newsContainer.innerHTML = filtered.map(n => `<article class="news-card">
+            ${n.image ? `<img class="news-image" src="${escapeHTML(n.image)}" alt="" loading="lazy">` : ""}
+            <div class="news-card-content"><span class="news-source">${escapeHTML(n.source)} · ${escapeHTML(currentLanguage === "fa" ? labels[getCategoryName(n.category)] || getCategoryName(n.category) : getCategoryName(n.category))}</span>
+            <h3><a href="${escapeHTML(n.link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(n.title)}</a></h3>
+            <p>${escapeHTML(n.description.slice(0,180))}</p></div></article>`).join("");
+        noResults.hidden = !allNews.length || filtered.length > 0;
+    }
+    async function fetchFeed(feed) {
+        const url = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed.url);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        try {
+            const response = await fetch(url, {signal:controller.signal});
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const data = await response.json();
+            if (data.status !== "ok" || !Array.isArray(data.items)) throw new Error("Feed unavailable");
+            return data.items.filter(i => isValidLink(i.link)).map(i => {
+                const title = stripHTML(i.title);
+                const description = stripHTML(i.description || i.content);
+                return {title, description, link:i.link, source:feed.name, image:extractImage(i), date:Date.parse(i.pubDate)||0, category:detectCategory(title,description)};
+            });
+        } finally { clearTimeout(timer); }
+    }
+    async function loadNews() {
+        if (isLoading) return;
+        isLoading = true;
+        refreshBtn.disabled = true;
+        newsStatus.textContent = messages[allNews.length ? "refreshing" : "loading"][currentLanguage];
+        const results = await Promise.allSettled(newsFeeds.map(fetchFeed));
+        const items = results.flatMap(r => r.status === "fulfilled" ? r.value : []);
+        if (items.length) {
+            allNews = [...new Map(items.map(n => [n.link,n])).values()].sort((a,b) => b.date-a.date);
+            lastFetchTime = Date.now();
+            newsStatus.textContent = messages[results.some(r => r.status === "rejected") ? "partial" : "loaded"][currentLanguage];
+        } else {
+            newsStatus.textContent = messages.failed[currentLanguage];
+            if (!allNews.length) newsContainer.innerHTML = "";
+        }
+        render();
+        refreshBtn.disabled = false;
+        isLoading = false;
+    }
+    document.documentElement.dataset.theme = currentTheme;
+    themeSelect.value = currentTheme;
+    themeSelect.addEventListener("change", () => {
+        currentTheme = themeSelect.value;
+        document.documentElement.dataset.theme = currentTheme;
+        localStorage.setItem("vexon-theme",currentTheme);
+    });
+    document.getElementById("languageSelect").addEventListener("change", e => {
+        currentLanguage = e.target.value;
+        localStorage.setItem("vexon-language",currentLanguage);
+        applyLanguage();
+    });
+    searchInput.addEventListener("input",render);
+    refreshBtn.addEventListener("click",loadNews);
+    categoryButtons.forEach(btn => btn.addEventListener("click", () => {
+        selectedCategory = btn.dataset.category;
+        categoryButtons.forEach(b => b.classList.toggle("active",b === btn));
+        render();
+    }));
+    applyLanguage();
+    loadNews();
+    setInterval(loadNews,UPDATE_INTERVAL);
+});
