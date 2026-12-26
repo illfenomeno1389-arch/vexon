@@ -24,6 +24,10 @@
 .scroll-cue:focus-visible{outline:2px solid var(--accent)}
 @keyframes cue{50%{transform:translateY(3px) rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){.scroll-cue span{animation:none}}
+.hero#home{min-height:0;padding:24px 6% 14px;background:var(--background);gap:8px}
+.hero#home h1{font-size:clamp(24px,3vw,40px);line-height:1.2;margin:0;letter-spacing:-.03em}
+.scroll-cue{margin-top:4px;width:32px;height:32px}
+.news-section{padding-top:30px}
 </style>
 </head>
 <body>
@@ -40,11 +44,10 @@
     </nav>
     <div class="header-actions">
         
-        <button id="themeBtn" class="icon-button" type="button" aria-label="Change theme">◐</button>
+        
             <label class="theme-picker-label" for="themeSelect" data-en="Theme">Theme</label>
             <select id="themeSelect" class="theme-select" aria-label="Select theme">
-                <option value="midnight" data-en="Midnight Blue">Midnight Blue</option><option value="cyber" data-en="Cyber Purple">Cyber Purple</option><option value="emerald" data-en="Emerald">Emerald</option><option value="crimson" data-en="Crimson">Crimson</option><option value="sunset" data-en="Sunset">Sunset</option><option value="ocean" data-en="Ocean">Ocean</option><option value="gold" data-en="Gold">Gold</option><option value="light" data-en="Light">Light</option>
-            </select>
+                <option value="midnight">Midnight Blue</option><option value="cyber">Cyber Purple</option></select>
     </div>
 </header>
 
@@ -52,19 +55,13 @@
 <main>
     <section class="hero" id="home" dir="ltr">
         <div class="hero-content" dir="ltr">
-            <div class="live-label">
-                <span class="live-dot"></span>
-                <span data-en="Gaming, Up to Date">Gaming, Up to Date</span>
-            </div>
+            
 
             <h1><span data-en="The World of Gaming">The World of Gaming</span></h1>
 
-            <p
-               data-en="Discover the latest gaming news, updates and stories.">Discover the latest gaming news, updates and stories.</p>
+            
 
-            <a href="#news" class="primary-button"
-              
-               data-en="Explore Latest News →">Explore Latest News →</a>
+            
         </div>
 
         <a class="scroll-cue" href="#news" aria-label="Scroll to news"><span></span></a>
@@ -178,7 +175,7 @@
     <a href="#home" class="logo">VEX<span>ON</span></a>
     <p
        data-en="Your world of gaming, always updated.">Your world of gaming, always updated.</p>
-    <span class="copyright">© 2026 VEXON</span>
+    <span class="copyright">Made in Matin</span>
 </footer>
 
 </body>
