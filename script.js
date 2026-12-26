@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==========================================
 
     
-    const themeBtn = document.getElementById("themeBtn");
+    
     const themeSelect = document.getElementById("themeSelect");
     const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // بررسی وجود عناصر ضروری
     if (
-        !themeBtn ||
         !searchInput ||
         !refreshBtn ||
         !newsContainer ||
