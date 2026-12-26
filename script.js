@@ -314,11 +314,11 @@ document.addEventListener("DOMContentLoaded", function () {
         refreshBtn.disabled = false;
         isLoading = false;
     }
-    document.documentElement.dataset.theme = currentTheme;
+    document.body.classList.remove("theme-midnight","theme-cyber"); document.body.classList.add("theme-"+currentTheme);
     themeSelect.value = currentTheme;
     themeSelect.addEventListener("change", () => {
         currentTheme = themeSelect.value;
-        document.documentElement.dataset.theme = currentTheme;
+        document.body.classList.remove("theme-midnight","theme-cyber"); document.body.classList.add("theme-"+currentTheme);
         localStorage.setItem("vexon-theme",currentTheme);
     });
     document.getElementById("languageSelect").addEventListener("change", e => {
