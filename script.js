@@ -284,6 +284,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 15000);
         try {
+            try {
             const response = await fetch(url, {signal:controller.signal});
             if (!response.ok) throw new Error("HTTP " + response.status);
             const data = await response.json();
@@ -293,6 +294,24 @@ document.addEventListener("DOMContentLoaded", function () {
                 const description = stripHTML(i.description || i.content);
                 return {title, description, link:i.link, source:feed.name, image:extractImage(i), date:Date.parse(i.pubDate)||0, category:detectCategory(title,description)};
             });
+
+            } catch (error) {
+                if (controller.signal.aborted) throw error;
+                const proxy = "https://api.allorigins.win/get?url=" + encodeURIComponent(feed.url);
+                const res = await fetch(proxy, {signal:controller.signal});
+                if (!res.ok) throw new Error("RSS proxy unavailable");
+                const payload = await res.json();
+                const xml = new DOMParser().parseFromString(payload.contents || "", "text/xml");
+                return Array.from(xml.querySelectorAll("item")).map(item => {
+                    const get = name => item.querySelector(name)?.textContent || "";
+                    const title = stripHTML(get("title"));
+                    const raw = get("description");
+                    const description = stripHTML(raw);
+                    return {title, description, link:get("link"), source:feed.name,
+                        image:extractImage({description:raw}), date:Date.parse(get("pubDate"))||0,
+                        category:detectCategory(title,description)};
+                }).filter(n => isValidLink(n.link));
+            }
         } finally { clearTimeout(timer); }
     }
     async function loadNews() {
