@@ -11,11 +11,12 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 <style>
-.hero:has(.vexon-banner:not([hidden])){display:block;padding:0;min-height:0}
-.vexon-banner img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#080610}
-.hero:has(.vexon-banner:not([hidden])) .hero-content{padding:32px 8%}
-.hero:has(.vexon-banner:not([hidden])) .hero-decoration{display:none}
-.hero .vexon-banner{display:block!important;width:100%;position:relative;z-index:3;opacity:1;visibility:visible}.hero .vexon-banner img{width:100%;height:auto;max-height:none;object-fit:contain;display:block}
+.hero#home{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;min-height:clamp(390px,36vw,560px);padding:clamp(40px,6vw,90px) 8%;background:radial-gradient(ellipse at 75% 45%,#281343 0%,#100c1b 48%,#080b12 85%);border-bottom:1px solid #34234c}
+.hero#home .vexon-banner{position:absolute;inset:0 0 0 auto;width:64%;height:100%;z-index:0;pointer-events:none;mask-image:linear-gradient(to right,transparent 0%,#000 30%,#000 90%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 30%,#000 90%,transparent 100%)}
+.hero#home .vexon-banner img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;display:block;filter:drop-shadow(0 18px 28px #10051d);transform:scale(1.03)}
+.hero#home .hero-content{position:relative;z-index:2;max-width:48%;padding:0;text-shadow:0 2px 18px #090711}
+.hero#home .hero-decoration{display:none}
+@media(max-width:760px){.hero#home{min-height:420px;align-items:flex-end;padding:30px 6% 38px}.hero#home .vexon-banner{width:100%;height:70%;inset:0 0 auto;mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 100%)}.hero#home .hero-content{max-width:100%}.hero#home .vexon-banner img{object-fit:cover}}
 </style>
 </head>
 <body>
@@ -42,9 +43,9 @@
 
 <!-- بخش اصلی -->
 <main>
-    <section class="hero" id="home">
+    <section class="hero" id="home" dir="ltr">
         <div class="vexon-banner"><img src="/vexon/ChatGPT%20Image%20Dec%2026%2C%202026%2C%2010_18_33%20AM.webp?v=2" alt="VEXON gaming" loading="eager" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/illfenomeno1389-arch/vexon/main/ChatGPT%20Image%20Dec%2026%2C%202026%2C%2010_18_33%20AM.webp'"></div>
-        <div class="hero-content">
+        <div class="hero-content" dir="rtl">
             <div class="live-label">
                 <span class="live-dot"></span>
                 <span data-fa="دنیای بازی، لحظه‌به‌لحظه" data-en="Gaming, Up to Date">
