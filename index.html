@@ -10,10 +10,15 @@
     <title>VEXON | اخبار بازی‌ها</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+<style>
+.hero:has(.vexon-banner:not([hidden])){display:block;padding:0;min-height:0}
+.vexon-banner img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#080610}
+.hero:has(.vexon-banner:not([hidden])) .hero-content{padding:32px 8%}
+.hero:has(.vexon-banner:not([hidden])) .hero-decoration{display:none}
+</style>
 </head>
 <body>
 
-```
 <!-- نوار بالای سایت -->
 <header class="header">
     <a href="#" class="logo">
@@ -37,6 +42,7 @@
 <!-- بخش اصلی -->
 <main>
     <section class="hero" id="home">
+        <div class="vexon-banner"><img src="vexon-banner.png" alt="VEXON gaming" onerror="this.parentElement.hidden=true"></div>
         <div class="hero-content">
             <div class="live-label">
                 <span class="live-dot"></span>
@@ -212,7 +218,6 @@
     </p>
     <span class="copyright">© 2026 VEXON</span>
 </footer>
-```
 
 </body>
 </html>
