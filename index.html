@@ -15,6 +15,15 @@
 .hero#home .hero-content{position:relative;z-index:2;max-width:760px;padding:0;text-align:center}
 .hero#home .hero-content p{margin-inline:auto}
 .hero#home .hero-decoration{display:none}
+.hero#home{flex-direction:column;padding-bottom:24px;min-height: min(520px,70vh)}
+.header{padding-inline:3%}
+.header .logo{font-size:23px}
+.scroll-cue{display:grid;place-items:center;width:42px;height:42px;margin-top:30px;border:1px solid var(--border);border-radius:50%;color:var(--accent);transition:background .2s}
+.scroll-cue span{width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);animation:cue 1.8s ease-in-out infinite}
+.scroll-cue:hover{background:var(--surface-light)}
+.scroll-cue:focus-visible{outline:2px solid var(--accent)}
+@keyframes cue{50%{transform:translateY(3px) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.scroll-cue span{animation:none}}
 </style>
 </head>
 <body>
@@ -64,6 +73,7 @@
             </a>
         </div>
 
+        <a class="scroll-cue" href="#news" aria-label="Scroll to news"><span></span></a>
         <div class="hero-decoration" aria-hidden="true">
             <div class="decoration-circle circle-one"></div>
             <div class="decoration-circle circle-two"></div>
