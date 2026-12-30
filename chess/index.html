@@ -118,12 +118,12 @@ function computerMove(){
  setTimeout(()=>{
   if(game.isGameOver()){busy=false;render();return}
   const depth=Number(root.querySelector('#difficulty').value);
-  let best=-Infinity,choices=[];
+  const computerIsWhite=game.turn()==='w';let best=computerIsWhite?-Infinity:Infinity,choices=[];
   for(const m of game.moves({verbose:true})){
    game.move({from:m.from,to:m.to,promotion:m.promotion||'q'});
    const val=search(depth-1,-Infinity,Infinity);
    game.undo();
-   if(val>best){best=val;choices=[m]}else if(val===best)choices.push(m);
+   if((computerIsWhite&&val>best)||(!computerIsWhite&&val<best)){best=val;choices=[m]}else if(val===best)choices.push(m);
   }
   const pick=choices[Math.floor(Math.random()*choices.length)];
   if(pick)makeMove({from:pick.from,to:pick.to,promotion:pick.promotion||'q'});
