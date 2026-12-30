@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>شطرنج | VEXON</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--line:#29364b;--text:#eef3fb;--muted:#9aa9bd;--accent:#60a5fa;--light:#e8dfc9;--dark:#78906f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#1b2a42 0,#0b1220 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh;padding:24px 14px}
+main{max-width:1050px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.brand{font-size:13px;color:var(--accent);letter-spacing:2px;font-weight:bold}.title{font-size:clamp(25px,4vw,36px);margin:5px 0}.sub{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(280px,620px) minmax(230px,1fr);gap:20px;align-items:start}.board-wrap{background:#121c2c;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 18px 55px #0005}.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:4px solid #273449;border-radius:7px;overflow:hidden}.sq{border:0;position:relative;display:flex;align-items:center;justify-content:center;padding:0;min-width:0;cursor:pointer;font-family:serif}.sq.light{background:var(--light)}.sq.dark{background:var(--dark)}.sq.selected{box-shadow:inset 0 0 0 4px #facc15}.sq.last{background-image:linear-gradient(#facc1544,#facc1544)}.sq:focus-visible{outline:3px solid #38bdf8;outline-offset:-3px;z-index:2}.piece{font-size:clamp(27px,6.2vw,58px);line-height:1;filter:drop-shadow(0 2px 1px #0004);user-select:none}.white-piece{color:#fff;text-shadow:-1px -1px 0 #343b46,1px -1px 0 #343b46,-1px 1px 0 #343b46,1px 1px 0 #343b46,0 3px 3px #0007}.black-piece{color:#202631;text-shadow:0 1px 0 #fff8,0 2px 3px #0005}.hint{position:absolute;width:24%;height:24%;border-radius:50%;background:#17203366;pointer-events:none}.capture-hint{position:absolute;inset:5%;border:4px solid #17203377;border-radius:50%;pointer-events:none}.coord{position:absolute;font:10px Arial;color:#273449;opacity:.8}.coord.rank{top:3px;left:4px}.coord.file{bottom:3px;right:4px}.sidebar{display:grid;gap:13px}.card{background:#151f31;border:1px solid var(--line);border-radius:15px;padding:16px}.card h2{font-size:15px;margin:0 0 12px}.status{font-size:14px;line-height:1.9;min-height:52px}.muted{color:var(--muted);font-size:12px;line-height:1.8}.field{display:grid;gap:7px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px 12px;background:#0f1929;color:var(--text)}select{width:100%}button{cursor:pointer;transition:.15s}button:hover{border-color:var(--accent);background:#1b2b42}button.primary{background:#2563eb;border-color:#2563eb}button.primary:hover{background:#1d4ed8}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{font-size:13px}.turn{display:inline-flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid #64748b}.dot.black{background:#1e293b;border-color:#94a3b8}.move-list{max-height:180px;overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:5px;font:12px Arial}.move-list span{padding:7px;background:#0f1929;border-radius:7px;color:#cbd5e1}.footer{text-align:center;color:#718096;font-size:11px;margin:16px 0}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.modal-box{background:#172235;border:1px solid #40516a;border-radius:16px;padding:18px;max-width:320px;width:100%;text-align:center}.promos{display:flex;gap:8px;justify-content:center;margin-top:12px}.promos button{font-size:30px;width:55px;height:55px;padding:4px}
+@media(max-width:760px){body{padding:15px 9px}.layout{grid-template-columns:1fr;max-width:620px;margin:auto}.sidebar{grid-template-columns:1fr 1fr}.sidebar .wide{grid-column:1/-1}.board-wrap{padding:7px}.piece{font-size:clamp(25px,9vw,54px)}}
+@media(max-width:420px){.sidebar{grid-template-columns:1fr}.sidebar .wide{grid-column:auto}.card{padding:13px}}
+</style>
+</head>
+<body>
+<main id="chess-app">
+<header class="top"><div><div class="brand">VEXON / CLASSIC GAMES</div><h1 class="title">شطرنج</h1><div class="sub">یک بازی شطرنج استاندارد در برابر رایانه</div></div><div class="sub">♔  بازی کلاسیک</div></header>
+<div class="layout">
+<section class="board-wrap" aria-label="صفحه شطرنج"><div id="board" class="board"></div></section>
+<aside class="sidebar">
+<section class="card"><h2>وضعیت بازی</h2><div id="status" class="status" aria-live="polite">در حال آماده‌سازی صفحه شطرنج…</div><div class="muted" id="turnline"></div></section>
+<section class="card"><h2>تنظیمات</h2><div class="field"><label for="difficulty">درجه سختی حریف</label><select id="difficulty"><option value="1">آسان · تازه‌کار</option><option value="2" selected>متوسط · معمولی</option><option value="3">سخت · پیشرفته</option></select></div><div class="field"><label for="side">رنگ مهره‌های شما</label><select id="side"><option value="w" selected>سفید</option><option value="b">سیاه</option></select></div><div class="actions"><button id="new" class="primary">بازی جدید</button><button id="undo">برگشت حرکت</button></div><p class="muted">قوانین استاندارد شامل کیش، مات، پات، قلعه‌رفتن، آن‌پاسان و ارتقای پیاده اجرا می‌شوند.</p></section>
+<section class="card wide"><h2>حرکت‌های بازی</h2><div id="moves" class="move-list"><span>هنوز حرکتی انجام نشده</span></div></section>
+</aside>
+</div><div class="footer">VEXON Chess · اجرای مستقیم در مرورگر · بدون نیاز به نصب</div>
+<div id="promotion" class="modal" role="dialog" aria-modal="true" aria-label="انتخاب مهره برای ارتقا"><div class="modal-box"><strong>پیاده را به چه مهره‌ای ارتقا می‌دهی؟</strong><div class="promos"><button data-promo="q">♛</button><button data-promo="r">♜</button><button data-promo="b">♝</button><button data-promo="n">♞</button></div></div></div>
+</main>
+<script type="module">
+const root=document.getElementById('chess-app');
+const boardEl=root.querySelector('#board'),statusEl=root.querySelector('#status'),turnline=root.querySelector('#turnline'),movesEl=root.querySelector('#moves');
+const symbols={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+let ChessClass,game,selected=null,legal=[],lastMove=null,busy=false,pendingPromotion=null,history=[];
+const files='abcdefgh';
+function squareName(r,c){return files[c]+(8-r)}
+function render(){
+ boardEl.innerHTML='';const human=root.querySelector('#side').value;
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const sq=squareName(r,c),piece=game.board()[r][c],btn=document.createElement('button');
+  btn.type='button';btn.className='sq '+((r+c)%2?'dark':'light');btn.dataset.square=sq;btn.setAttribute('aria-label',sq+(piece?' '+piece.color+' '+piece.type:' خالی'));
+  if(lastMove&&(lastMove.from===sq||lastMove.to===sq))btn.classList.add('last');
+  if(selected===sq)btn.classList.add('selected');
+  const target=legal.find(m=>m.to===sq);
+  if(target){const hint=document.createElement('i');hint.className=target.captured?'capture-hint':'hint';btn.append(hint)}
+  if(piece){const span=document.createElement('span');span.className='piece '+(piece.color==='w'?'white-piece':'black-piece');span.textContent=symbols[piece.color+piece.type];btn.append(span)}
+  if(c===0){const co=document.createElement('small');co.className='coord rank';co.textContent=8-r;btn.append(co)}
+  if(r===7){const co=document.createElement('small');co.className='coord file';co.textContent=files[c];btn.append(co)}
+  btn.addEventListener('click',()=>onSquare(sq));boardEl.append(btn);
+ }
+ updateStatus();renderMoves();
+}
+function updateStatus(){
+ const turn=game.turn()==='w'?'سفید':'سیاه';
+ if(game.isCheckmate())statusEl.textContent='کیش‌ومات! '+(game.turn()==='w'?'سیاه':'سفید')+' برنده شد.';
+ else if(game.isStalemate())statusEl.textContent='پات! بازی مساوی شد.';
+ else if(game.isThreefoldRepetition())statusEl.textContent='تکرار سه‌باره؛ بازی مساوی است.';
+ else if(game.isInsufficientMaterial())statusEl.textContent='مهره کافی برای مات وجود ندارد؛ مساوی.';
+ else if(game.isDraw())statusEl.textContent='بازی مساوی شد.';
+ else statusEl.textContent=(game.isCheck()?'کیش! ':'')+'نوبت '+turn+(busy?' · رایانه در حال فکرکردن…':'');
+ turnline.innerHTML='<span class="turn"><i class="dot '+(game.turn()==='b'?'black':'')+'"></i> نوبت '+turn+'</span>';
+}
+function renderMoves(){
+ const hs=game.history();movesEl.innerHTML='';
+ if(!hs.length){movesEl.innerHTML='<span>هنوز حرکتی انجام نشده</span>';return}
+ for(let i=0;i<hs.length;i+=2){const el=document.createElement('span');el.textContent=(Math.floor(i/2)+1)+'. '+hs[i]+(hs[i+1]?'   '+hs[i+1]:'');movesEl.append(el)}
+ movesEl.scrollTop=movesEl.scrollHeight;
+}
+function onSquare(sq){
+ if(busy||game.isGameOver()||game.turn()!==root.querySelector('#side').value)return;
+ const piece=game.get(sq);
+ if(selected){
+  const options=legal.filter(m=>m.to===sq);
+  if(options.length){
+   if(options.some(m=>m.promotion)){pendingPromotion={from:selected,to:sq};root.querySelector('#promotion').classList.add('open');return}
+   makeMove({from:selected,to:sq});return;
+  }
+ }
+ if(piece&&piece.color===game.turn()){selected=sq;legal=game.moves({square:sq,verbose:true});}
+ else{selected=null;legal=[]}
+ render();
+}
+function makeMove(move){
+ const made=game.move(move);if(!made)return;
+ lastMove={from:made.from,to:made.to};selected=null;legal=[];render();
+ if(!game.isGameOver()&&game.turn()!==root.querySelector('#side').value)computerMove();
+}
+function evaluate(){
+ const values={p:100,n:320,b:335,r:500,q:900,k:20000};let score=0;
+ const b=game.board();
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;let v=values[p.type];
+  const center=3.5-(Math.abs(3.5-r)+Math.abs(3.5-c))/2;
+  if(p.type==='p')v+= (p.color==='w'?(6-r):(r-1))*7;
+  if(p.type==='n'||p.type==='b')v+=center*10;
+  if(p.type==='q')v+=center*3;
+  score+=(p.color==='w'?v:-v);
+ }
+ return score;
+}
+function search(depth,alpha,beta){
+ if(depth===0||game.isGameOver()){
+  if(game.isCheckmate())return game.turn()==='w'?-999999:999999;
+  return evaluate();
+ }
+ const maximizing=game.turn()==='w';let best=maximizing?-Infinity:Infinity;
+ const moves=game.moves({verbose:true});
+ moves.sort((a,b)=>(b.captured?1:0)-(a.captured?1:0));
+ for(const m of moves){
+  game.move({from:m.from,to:m.to,promotion:m.promotion||'q'});
+  const val=search(depth-1,alpha,beta);game.undo();
+  if(maximizing){best=Math.max(best,val);alpha=Math.max(alpha,best)}
+  else{best=Math.min(best,val);beta=Math.min(beta,best)}
+  if(beta<=alpha)break;
+ }
+ return best;
+}
+function computerMove(){
+ busy=true;updateStatus();
+ setTimeout(()=>{
+  if(game.isGameOver()){busy=false;render();return}
+  const depth=Number(root.querySelector('#difficulty').value);
+  let best=-Infinity,choices=[];
+  for(const m of game.moves({verbose:true})){
+   game.move({from:m.from,to:m.to,promotion:m.promotion||'q'});
+   const val=search(depth-1,-Infinity,Infinity);
+   game.undo();
+   if(val>best){best=val;choices=[m]}else if(val===best)choices.push(m);
+  }
+  const pick=choices[Math.floor(Math.random()*choices.length)];
+  if(pick)makeMove({from:pick.from,to:pick.to,promotion:pick.promotion||'q'});
+  busy=false;render();
+ },120);
+}
+function startGame(){
+ game=new ChessClass();selected=null;legal=[];lastMove=null;busy=false;pendingPromotion=null;root.querySelector('#promotion').classList.remove('open');
+ render();
+ if(root.querySelector('#side').value==='b')computerMove();
+}
+root.querySelector('#new').addEventListener('click',startGame);
+root.querySelector('#undo').addEventListener('click',()=>{
+ if(busy)return;
+ const human=root.querySelector('#side').value;
+ if(game.history().length){game.undo();if(game.turn()!==human&&game.history().length)game.undo();lastMove=null;selected=null;legal=[];render()}
+});
+root.querySelector('#promotion').querySelectorAll('[data-promo]').forEach(btn=>btn.addEventListener('click',()=>{
+ if(!pendingPromotion)return;const p=btn.dataset.promo,move=pendingPromotion;pendingPromotion=null;root.querySelector('#promotion').classList.remove('open');makeMove({...move,promotion:p});
+}));
+root.querySelector('#side').addEventListener('change',startGame);
+try{
+ const mod=await import('https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm');
+ ChessClass=mod.Chess;startGame();
+}catch(e){
+ statusEl.textContent='بارگذاری موتور قوانین شطرنج ناموفق بود. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کن.';
+ root.querySelector('#new').disabled=true;root.querySelector('#undo').disabled=true;
+}
+</script>
+</body></html>
