@@ -6,49 +6,53 @@
 <meta name="theme-color" content="#101114">
 <title>شطرنج | VEXON</title>
 <style>
-:root{color-scheme:dark;--bg:#101114;--panel:#1a1b20;--line:#34363d;--text:#f4f4f5;--muted:#a1a1aa;--gold:#d5b36a}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}body{overflow:hidden}button,select{font:inherit}
-#menu{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#282a30 0,#17181c 46%,#101114 100%);z-index:5}
-.menu-box{width:min(420px,100%);text-align:center;padding:34px 28px 30px;background:#1b1c21;border:1px solid #393a40;border-radius:20px;box-shadow:0 24px 80px #0008}
-.logo{font:700 12px Arial;letter-spacing:5px;color:var(--gold)}.king{font-size:64px;line-height:1.3;color:#f1f1ef;text-shadow:0 5px 15px #0008}.menu-box h1{font-size:31px;margin:0 0 7px}.menu-box p{font-size:13px;color:var(--muted);margin:0 0 27px}
-label{display:block;text-align:right;font-size:12px;color:#c5c5ca;margin:0 0 8px}select{width:100%;height:49px;padding:0 13px;background:#111216;color:#fff;border:1px solid #45464d;border-radius:10px;outline:none}
-#start{width:100%;height:51px;margin-top:18px;border:0;border-radius:10px;background:#e8e8e8;color:#171717;font-weight:bold;cursor:pointer}#start:hover{background:#fff}.menu-foot{margin-top:22px;color:#777982;font:10px Arial;letter-spacing:1px}
-#game{display:none;position:fixed;inset:0;min-height:100dvh;background:#101114;flex-direction:column;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom));gap:12px}
-#game.active{display:flex}.game-head{width:min( min(94vw,calc(100dvh - 120px)),760px);display:flex;justify-content:space-between;align-items:center;gap:12px}.game-title{font-size:14px;font-weight:bold}.game-sub{font-size:11px;color:var(--muted);margin-top:4px}#back,#fs{border:1px solid #41434b;background:#202126;color:#eee;border-radius:8px;padding:9px 12px;cursor:pointer;font-size:12px}
-#board-frame{width:min( min(94vw,calc(100dvh - 126px)),760px);aspect-ratio:1;background:#0b0b0c;padding:0;border:1px solid #45464b;box-shadow:0 18px 70px #0009}
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--ink:#171b25;--navy:#172235;--navy2:#24334a;--gold:#c7a45d;--gold2:#e7cf91;--parchment:#eee2c5;--muted:#b9ae98;--wine:#713b37}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#111722;color:var(--parchment);font-family:'Vazirmatn',Tahoma,serif}body{overflow:hidden}button,select{font:inherit}
+#menu{position:fixed;inset:0;display:grid;place-items:center;padding:24px;z-index:5;overflow:auto;background:radial-gradient(ellipse at 50% 42%,#40506a 0,#202d41 42%,#111722 100%)}
+#menu:before,#game:before{content:"";position:absolute;inset:13px;border:1px solid #c7a45d66;pointer-events:none}
+#menu:after{content:"✦  ✧  ✦";position:absolute;top:34px;left:50%;transform:translateX(-50%);color:#c7a45d88;letter-spacing:18px;font-size:16px}
+.menu-box{position:relative;width:min(470px,100%);text-align:center;padding:34px 32px 28px;background:linear-gradient(145deg,#293950,#172235 70%);border:1px solid var(--gold);outline:1px solid #c7a45d44;outline-offset:7px;box-shadow:0 28px 90px #0009,inset 0 0 45px #c7a45d0b}
+.logo{font:700 12px Cinzel,serif;letter-spacing:7px;color:var(--gold2)}.crest{font-size:76px;line-height:1.35;color:#e6d4a7;text-shadow:0 5px 0 #755d36,0 12px 24px #0009}.ornament{color:var(--gold);font-size:18px;letter-spacing:9px;margin:2px 0 9px}
+.menu-box h1{font-size:34px;margin:0;color:#f1e5c8;font-weight:700}.menu-box p{font-size:13px;color:#c5b99f;margin:7px 0 25px}
+label{display:block;text-align:right;font-size:12px;color:var(--gold2);margin:0 0 8px}select{width:100%;height:49px;padding:0 13px;background:#111b2a;color:#f2e7cb;border:1px solid #9d824f;border-radius:3px;outline:none}
+#start{width:100%;height:53px;margin-top:18px;border:1px solid #f0d99c;border-radius:3px;background:linear-gradient(#d7bd7c,#a98749);color:#1b2230;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #6d5734,0 12px 25px #0005}#start:hover{filter:brightness(1.1)}.menu-foot{margin-top:24px;color:#a89b7f;font:11px Cinzel,serif;letter-spacing:2px}
+#game{display:none;position:fixed;inset:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 45%,#344158,#172235 72%);flex-direction:column;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));gap:12px;overflow:auto}
+#game.active{display:flex}.game-head{width:min(min(94vw,calc(100dvh - 130px)),760px);display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #b9975b88;padding-bottom:9px}.game-title{font-size:17px;font-weight:800;color:#f0dfb8}.game-sub{font-size:11px;color:#c5b99f;margin-top:3px}
+#back,#fs,#undo,.modal-action{border:1px solid #9e824e;background:linear-gradient(145deg,#2c3b51,#192538);color:#f0dfbd;border-radius:3px;padding:9px 13px;cursor:pointer;font-size:12px}#back:hover,#fs:hover,#undo:hover,.modal-action:hover{background:#40516a}
+#board-frame{width:min(min(94vw,calc(100dvh - 142px)),760px);aspect-ratio:1;background:#6c4a2d;padding:9px;border:2px solid #c6a45e;box-shadow:0 0 0 4px #172235,0 0 0 5px #b58e4c,0 22px 65px #0009}
 #board{width:100%;height:100%;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);direction:ltr}
 .sq{border:0;position:relative;display:grid;place-items:center;padding:0;min-width:0;min-height:0;cursor:pointer}
-.sq.light{background:#f0f0ee}.sq.dark{background:#25262a}.sq.selected{box-shadow:inset 0 0 0 4px #d5b36a;z-index:1}.sq.last{background-image:linear-gradient(#d5b36a55,#d5b36a55)}
-.piece{font-family:"Arial Unicode MS","DejaVu Sans",serif;font-size:clamp(26px,8.5vmin,76px);line-height:1;user-select:none;pointer-events:none}
-.white-piece{color:#fff;text-shadow:-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111,1px 1px 0 #111,0 3px 4px #0009}
-.black-piece{color:#111;text-shadow:0 1px 0 #ddd,0 2px 3px #0006}
-.hint{position:absolute;width:22%;height:22%;border-radius:50%;background:#1118;pointer-events:none}.capture-hint{position:absolute;inset:4%;border:5px solid #1118;border-radius:50%;pointer-events:none}
-.coords{position:absolute;font:10px Arial;opacity:.72;pointer-events:none}.rank{top:3px;left:4px}.file{bottom:3px;right:4px}
-.sq.light .coords{color:#202124}.sq.dark .coords{color:#f3f3f3}
-.game-bottom{width:min( min(94vw,calc(100dvh - 126px)),760px);display:flex;align-items:center;justify-content:space-between;gap:8px}
-#status{font-size:13px;color:#e5e5e7;min-height:20px}#status small{display:block;color:#9b9ba3;font-size:10px;margin-top:4px}
-#undo{background:#202126;border:1px solid #41434b;color:#eee;padding:9px 13px;border-radius:8px;cursor:pointer;font-size:12px}
-.modal{display:none;position:fixed;inset:0;z-index:9;background:#000b;place-items:center}.modal.open{display:grid}.modalbox{background:#202126;border:1px solid #555;border-radius:14px;padding:20px;text-align:center}.promos{display:flex;gap:8px;margin-top:12px}.promos button{font-size:34px;width:55px;height:55px;background:#eee;color:#111;border:0;border-radius:8px;cursor:pointer}
-@media(max-width:520px){#game{gap:9px;padding-left:7px;padding-right:7px}.game-head,#board-frame,.game-bottom{width:min(96vw,calc(100dvh - 115px))}.game-head{width:96vw}.game-title{font-size:12px}.game-sub{font-size:10px}#back,#fs,#undo{padding:8px 9px;font-size:11px}.piece{font-size:clamp(25px,10.5vw,55px)}}
-@media(orientation:landscape) and (max-height:520px){#game{gap:5px;padding:5px 10px}.game-head,#board-frame,.game-bottom{width:min( calc(100dvh - 78px),calc(100vw - 130px),620px)}.game-head{width:min( calc(100dvh - 78px),calc(100vw - 130px),620px)}.piece{font-size:clamp(23px,8vh,52px)}}
+.sq.light{background:#eadbb8}.sq.dark{background:#76543b}.sq.selected{box-shadow:inset 0 0 0 4px #d5ad54;z-index:1}.sq.last{background-image:linear-gradient(#d5ad5466,#d5ad5466)}
+.piece{font-family:'DejaVu Sans','Arial Unicode MS',serif;font-size:clamp(26px,8.5vmin,76px);line-height:1;user-select:none;pointer-events:none}
+.white-piece{color:#fff3d4;text-shadow:-1px -1px 0 #473a2b,1px -1px 0 #473a2b,-1px 1px 0 #473a2b,1px 1px 0 #473a2b,0 4px 5px #0009}
+.black-piece{color:#202631;text-shadow:0 1px 0 #d9c69e,0 3px 4px #0008}
+.hint{position:absolute;width:22%;height:22%;border-radius:50%;background:#17223588;pointer-events:none}.capture-hint{position:absolute;inset:4%;border:5px solid #17223599;border-radius:50%;pointer-events:none}
+.coords{position:absolute;font:10px Cinzel,serif;opacity:.8;pointer-events:none}.rank{top:3px;left:4px}.file{bottom:3px;right:4px}.sq.light .coords{color:#473522}.sq.dark .coords{color:#f4e4c1}
+.game-bottom{width:min(min(94vw,calc(100dvh - 142px)),760px);display:flex;align-items:center;justify-content:space-between;gap:8px}#status{font-size:13px;color:#f1e2c2;min-height:20px}#status small{display:block;color:#c3b494;font-size:10px;margin-top:4px}
+.modal{display:none;position:fixed;inset:0;z-index:9;background:#080d16d9;place-items:center;padding:18px}.modal.open{display:grid}.modalbox{width:min(360px,100%);background:linear-gradient(145deg,#2c3b51,#172235);border:1px solid var(--gold);outline:1px solid #c7a45d55;outline-offset:5px;padding:25px;text-align:center;box-shadow:0 20px 60px #0009}.modalbox h2{margin:0 0 8px;color:#f1dfb8;font-size:23px}.modalbox p{font-size:12px;color:#c4b89d;margin:0 0 18px}.modalbox .modal-action{width:100%;margin-top:10px;padding:12px}.modalbox .restart{background:linear-gradient(#d7bd7c,#a98749);color:#1b2230;font-weight:800}
+.promos{display:flex;gap:8px;margin-top:12px}.promos button{font-size:34px;width:55px;height:55px;background:#eee2c5;color:#172235;border:1px solid #a98749;border-radius:3px;cursor:pointer}
+@media(max-width:520px){#game{gap:9px;padding-left:7px;padding-right:7px}.game-head,#board-frame,.game-bottom{width:min(96vw,calc(100dvh - 128px))}.game-head{width:96vw}.game-title{font-size:14px}.game-sub{font-size:10px}#back,#fs,#undo{padding:8px 9px;font-size:11px}.piece{font-size:clamp(25px,10.5vw,55px)}#board-frame{padding:6px}}
+@media(orientation:landscape) and (max-height:520px){#game{gap:5px;padding:5px 10px}.game-head,#board-frame,.game-bottom{width:min(calc(100dvh - 88px),calc(100vw - 130px),620px)}.game-head{width:min(calc(100dvh - 88px),calc(100vw - 130px),620px)}.piece{font-size:clamp(23px,8vh,52px)}}
 </style>
 </head>
 <body>
 <section id="menu">
  <div class="menu-box">
-  <div class="logo">VEXON</div><div class="king">♚</div>
-  <h1>شطرنج</h1><p>بازی کلاسیک شطرنج در برابر رایانه</p>
-  <label for="difficulty">درجه سختی</label>
-  <select id="difficulty"><option value="1">آسان</option><option value="2" selected>متوسط</option><option value="3">سخت</option></select>
-  <button id="start">شروع بازی</button>
-  <div class="menu-foot">CLASSIC CHESS · PLAY YOUR MOVE</div>
+  <div class="logo">V E X O N · IMPERIAL EDITION</div><div class="crest">♛</div><div class="ornament">✦ ━━━━━ ✦</div>
+  <h1>شطرنج سلطنتی</h1><p>در تالار فرمانروایان، هر حرکت سرنوشت‌ساز است.</p>
+  <label for="difficulty">سطح دشواری نبرد</label>
+  <select id="difficulty"><option value="1">آموزشی · آسان</option><option value="2" selected>فرماندهی · متوسط</option><option value="3">امپراتوری · سخت</option></select>
+  <button id="start">آغاز نبرد</button>
+  <div class="menu-foot">✦ THE IMPERIAL CHESS CLUB ✦</div>
  </div>
 </section>
 <section id="game" aria-label="صفحه بازی شطرنج">
- <header class="game-head"><div><div class="game-title">شطرنج</div><div class="game-sub">شما سفید · رایانه سیاه</div></div><div><button id="fs">تمام‌صفحه</button> <button id="back">منو</button></div></header>
+ <header class="game-head"><div><div class="game-title">شطرنج سلطنتی</div><div class="game-sub">فرمانده سپاه سفید · حریف سیاه</div></div><div><button id="fs">تمام‌صفحه</button> <button id="back">فرماندهی</button></div></header>
  <div id="board-frame"><div id="board"></div></div>
  <footer class="game-bottom"><div id="status" aria-live="polite">در حال آماده‌سازی…</div><button id="undo">برگشت حرکت</button></footer>
 </section>
+<div id="controlMenu" class="modal" role="dialog" aria-modal="true"><div class="modalbox"><h2>تالار فرماندهی</h2><p>فرمان بعدی خود را انتخاب کنید.</p><button id="restart" class="modal-action restart">شروع مجدد نبرد</button><label for="liveDifficulty" style="text-align:right;margin:16px 0 7px">تغییر درجه سختی</label><select id="liveDifficulty"><option value="1">آسان</option><option value="2">متوسط</option><option value="3">سخت</option></select><button id="resume" class="modal-action">ادامه بازی</button></div></div>
 <div id="promotion" class="modal" role="dialog" aria-modal="true"><div class="modalbox">ارتقای پیاده<div class="promos"><button data-promo="q">♕</button><button data-promo="r">♖</button><button data-promo="b">♗</button><button data-promo="n">♘</button></div></div></div>
 <script type="module">
 const $=s=>document.querySelector(s),boardEl=$('#board'),menu=$('#menu'),gameScreen=$('#game'),statusEl=$('#status');
@@ -129,7 +133,10 @@ async function start(){
  try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){}
 }
 $('#start').addEventListener('click',start);
-$('#back').addEventListener('click',async()=>{busy=false;gameScreen.classList.remove('active');menu.style.display='grid';if(document.fullscreenElement)try{await document.exitFullscreen()}catch(e){}});
+$('#back').addEventListener('click',()=>{if(busy)return;$('#liveDifficulty').value=$('#difficulty').value;$('#controlMenu').classList.add('open')});
+$('#resume').addEventListener('click',()=>$('#controlMenu').classList.remove('open'));
+$('#restart').addEventListener('click',()=>{ $('#difficulty').value=$('#liveDifficulty').value;$('#controlMenu').classList.remove('open');game=new Chess();selected=null;legal=[];lastMove=null;busy=false;render(); });
+$('#liveDifficulty').addEventListener('change',()=>{$('#difficulty').value=$('#liveDifficulty').value;});
 $('#fs').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}});
 $('#undo').addEventListener('click',()=>{if(busy||!game.history().length)return;game.undo();if(game.turn()==='b'&&game.history().length)game.undo();lastMove=null;selected=null;legal=[];render()});
 document.querySelectorAll('[data-promo]').forEach(b=>b.addEventListener('click',()=>{if(!pending)return;const m=pending;pending=null;$('#promotion').classList.remove('open');play({...m,promotion:b.dataset.promo})}));
