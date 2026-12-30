@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111f"><meta name="description" content="بازی راهبردی فارسی؛ مدیریت منابع، گفت‌وگو با مردم و مذاکره برای حفظ اتحاد سرزمین.">
+<title>عصر فرمانروایی | نسخه فارسی</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#08111f;--panel:#111d30;--panel2:#17263d;--line:#263954;--text:#edf4ff;--muted:#91a5c2;--gold:#f2c66d;--cyan:#5ed6d0;--red:#f07878;--green:#76d6a0;--purple:#b7a0ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#1a3454 0,transparent 45%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#1b2b43;color:var(--text);transition:.18s}button:hover{transform:translateY(-2px);border-color:var(--cyan);filter:brightness(1.12)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px max(4vw,18px);border-bottom:1px solid #263954;background:#091321d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px}.crest{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f3cf83,#986b2e);color:#182033;font-size:23px;box-shadow:0 8px 25px #d6a74b30}.brand b{font-size:18px}.brand small{display:block;color:var(--muted);font-size:11px}
+.wrap{max-width:1220px;margin:auto;padding:26px 18px 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:6px 0 22px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.4px}.hero h1{font-size:clamp(25px,4vw,38px);margin:5px 0}.hero p{color:var(--muted);margin:0;font-size:13px}.day{padding:10px 15px;border:1px solid var(--line);border-radius:13px;background:#101d30;color:var(--gold);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.card{background:linear-gradient(145deg,#14233a,#0f1a2c);border:1px solid var(--line);border-radius:17px}.stat{padding:15px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:3px}.stat span{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.card{padding:18px;margin-bottom:15px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.card h2{font-size:17px;margin:0}.tag{font-size:10px;padding:5px 9px;border-radius:20px;background:#23334d;color:var(--cyan)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.action{padding:14px;text-align:right;background:#192a43}.action b{display:block;font-size:14px}.action small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.action em{display:block;color:var(--gold);font-size:11px;font-style:normal;margin-top:8px}
+.progressrow{margin:13px 0}.progresslabel{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}.bar{height:9px;background:#25354d;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;transition:width .25s}.gold{background:linear-gradient(90deg,#bd8d43,#f4d184)}.green{background:linear-gradient(90deg,#398e70,#8ae4ae)}.red{background:linear-gradient(90deg,#b34e59,#f18b88)}.cyan{background:linear-gradient(90deg,#318f9a,#76e2db)}
+.region{padding:13px;background:#17263b;border:1px solid #2b3d58;border-radius:13px;margin:9px 0}.regiontop{display:flex;justify-content:space-between;align-items:center}.region p{font-size:11px;color:var(--muted);margin:5px 0 9px}.region .row{display:flex;gap:7px;flex-wrap:wrap}.region button{font-size:11px;padding:7px 10px}
+.dialogue{background:linear-gradient(135deg,#1d2c49,#142239);border:1px solid #465879;border-radius:15px;padding:16px;margin-bottom:12px}.dialogue h3{margin:0 0 7px;font-size:15px}.dialogue p{color:#bdcbe0;font-size:12px;line-height:1.9;margin:0 0 12px}.choices{display:grid;gap:8px}.choices button{text-align:right;font-size:12px}.good{border-color:#3e866c}.bad{border-color:#98565d}
+.log{max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:8px}.logitem{font-size:11px;color:#b9c9de;border-right:2px solid #526b8b;padding:5px 9px;background:#142239;border-radius:7px}.logitem.goodlog{border-color:var(--green)}.logitem.warn{border-color:var(--red)}
+.footer{text-align:center;color:#71849f;font-size:10px;margin-top:20px}
+.toast{position:fixed;bottom:18px;left:18px;background:#20344f;border:1px solid #4c6789;padding:12px 16px;border-radius:12px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}.day{align-self:flex-start}}
+@media(max-width:440px){.actions{grid-template-columns:1fr}.top{padding:12px 14px}.stat strong{font-size:21px}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><div class="crest">♜</div><div><b>عصر فرمانروایی</b><small>یک بازی راهبردی مستقل، با زبان فارسی</small></div></div><button id="resetBtn">شروع دوباره ↻</button></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">پروندهٔ پادشاهی آذرگان · فصل اول</div><h1>سرزمینت را بساز؛ اتحاد را نگه دار</h1><p>منابع را مدیریت کن، به خواسته‌های مردم گوش بده و با دولت مرکزی به توافق برس.</p></div><div class="day">روز <b id="day">۱</b> از ۳۰</div></section>
+<section class="stats">
+<div class="stat"><label>خزانه</label><strong id="gold">۱۲۰</strong><span>سکه</span></div>
+<div class="stat"><label>آذوقه</label><strong id="food">۸۰</strong><span>واحد</span></div>
+<div class="stat"><label>اعتماد عمومی</label><strong id="trust">۶۸٪</strong><span>رضایت شهروندان</span></div>
+<div class="stat"><label>همبستگی کشور</label><strong id="unity">۸۲٪</strong><span>پایداری اتحاد</span></div>
+</section>
+<div class="layout"><div>
+<section class="card"><div class="cardhead"><h2>📊 وضعیت کشور</h2><span class="tag">گزارش روزانه</span></div>
+<div class="progressrow"><div class="progresslabel"><span>رضایت مردم</span><b id="trustLabel">۶۸٪</b></div><div class="bar"><div class="fill green" id="trustBar" style="width:68%"></div></div></div>
+<div class="progressrow"><div class="progresslabel"><span>همبستگی سرزمین</span><b id="unityLabel">۸۲٪</b></div><div class="bar"><div class="fill cyan" id="unityBar" style="width:82%"></div></div></div>
+<div class="progressrow"><div class="progresslabel"><span>اعتماد دولت مرکزی</span><b id="govLabel">۵۵٪</b></div><div class="bar"><div class="fill gold" id="govBar" style="width:55%"></div></div></div>
+<div class="progressrow"><div class="progresslabel"><span>تنش منطقه‌ای</span><b id="tensionLabel">۱۸٪</b></div><div class="bar"><div class="fill red" id="tensionBar" style="width:18%"></div></div></div></section>
+<section class="card"><div class="cardhead"><h2>🏛️ ادارهٔ کشور</h2><span class="tag">اقدام‌های روزانه</span></div><div class="actions">
+<button class="action" id="tax"><b>جمع‌آوری مالیات</b><small>درآمد خزانه را افزایش می‌دهد؛ رضایت کمی کاهش می‌یابد.</small><em>+۳۰ سکه · −۲٪ رضایت</em></button>
+<button class="action" id="harvest"><b>توسعهٔ کشاورزی</b><small>آذوقهٔ بیشتری برای مردم فراهم کن.</small><em>+۲۵ آذوقه · هزینه: ۸ سکه</em></button>
+<button class="action" id="festival"><b>جشن همبستگی</b><small>با برگزاری جشن، روحیهٔ عمومی را بهتر کن.</small><em>+۵٪ رضایت · هزینه: ۲۰ سکه</em></button>
+<button class="action" id="passDay"><b>پایان روز</b><small>درآمد و مصرف روزانه محاسبه می‌شود.</small><em>رفتن به روز بعد ←</em></button>
+</div></section>
+<section class="card"><div class="cardhead"><h2>🗺️ استان‌های آذرگان</h2><span class="tag">۳ منطقه</span></div><div id="regions"></div></section>
+</div>
+<aside>
+<section class="card"><div class="cardhead"><h2>🤝 تالار مذاکره</h2><span class="tag">بخش ویژه</span></div>
+<div class="dialogue"><h3>مذاکره با دولت مرکزی</h3><p>دولت مرکزی دربارهٔ بودجه و اختیارات استان‌ها گفت‌وگو می‌کند. توافق منصفانه، اعتماد و همبستگی را بالا می‌برد؛ بدقولی و بی‌توجهی، تنش را بیشتر می‌کند.</p><div class="choices">
+<button class="good" id="govFair">پیشنهاد تقسیم منصفانهٔ بودجه</button><button id="govAutonomy">پذیرش اختیارات بیشتر استان‌ها</button><button class="bad" id="govReject">رد درخواست‌ها و پایان مذاکره</button>
+</div></div>
+<div class="dialogue"><h3>🎙️ گفت‌وگو با مردم</h3><p>نمایندگان شهروندان از خدمات عمومی، هزینهٔ زندگی و شنیده‌شدن صدایشان می‌گویند. پاسخ تو بر اعتماد عمومی اثر مستقیم دارد.</p><div class="choices">
+<button class="good" id="peopleListen">شنیدن خواسته‌ها و ثبت تعهد</button><button id="peoplePlan">ارائهٔ برنامهٔ زمان‌بندی‌شده</button><button class="bad" id="peopleIgnore">نادیده گرفتن درخواست‌ها</button>
+</div></div>
+</section>
+<section class="card"><div class="cardhead"><h2>📜 رویدادهای کشور</h2><span class="tag">گزارش‌ها</span></div><div class="log" id="log"></div></section>
+</aside></div>
+<div class="footer">نسخهٔ آزمایشی فارسی · بازی مستقل و ساخته‌شده برای پروژهٔ VEXON · پیشرفت بازی روی همین دستگاه ذخیره می‌شود.</div>
+</main><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>Math.round(n).toLocaleString('fa-IR');
+const initial=()=>({day:1,gold:120,food:80,trust:68,unity:82,gov:55,tension:18,regions:[{name:'دشت‌های شرقی',trust:65,unrest:18,seceded:false},{name:'کوهستان شمالی',trust:72,unrest:12,seceded:false},{name:'سواحل جنوبی',trust:60,unrest:22,seceded:false}],log:[]});
+let s;try{s=JSON.parse(localStorage.getItem('azargan-save'))||initial()}catch{s=initial()}
+function save(){localStorage.setItem('azargan-save',JSON.stringify(s))}
+function note(t,type=''){s.log.unshift({t,type});s.log=s.log.slice(0,18);render()}
+function clamp(v){return Math.max(0,Math.min(100,v))}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100)}
+function change(k,v){s[k]=clamp(s[k]+v)}
+function render(){
+$('day').textContent=fa(s.day);$('gold').textContent=fa(s.gold);$('food').textContent=fa(s.food);$('trust').textContent=fa(s.trust)+'٪';$('unity').textContent=fa(s.unity)+'٪';
+[['trust',s.trust],['unity',s.unity],['gov',s.gov],['tension',s.tension]].forEach(([k,v])=>{$(k+'Label').textContent=fa(v)+'٪';$(k+'Bar').style.width=v+'%';});
+$('regions').innerHTML=s.regions.map((r,i)=>`<div class="region"><div class="regiontop"><b>${r.name}</b><span class="tag">${r.seceded?'خودمختار شده':r.unrest>65?'در آستانهٔ جدایی':'بخشی از کشور'}</span></div><p>اعتماد منطقه: ${fa(r.trust)}٪ · تنش: ${fa(r.unrest)}٪</p><div class="bar"><div class="fill ${r.unrest>65?'red':'green'}" style="width:${r.trust}%"></div></div><div class="row" style="margin-top:9px"><button onclick="invest(${i})" ${s.gold<18?'disabled':''}>سرمایه‌گذاری (۱۸ سکه)</button><button onclick="dialogueRegion(${i})">گفت‌وگوی محلی</button>${r.seceded?'<button onclick="reintegrate('+i+')">پیشنهاد بازگشت مسالمت‌آمیز</button>':''}</div></div>`).join('');
+$('log').innerHTML=s.log.map(x=>'<div class="logitem '+x.type+'">'+x.t+'</div>').join('')||'<div class="logitem">هنوز رویدادی ثبت نشده است.</div>';
+save();
+}
+function invest(i){if(s.gold<18)return toast('خزانه برای این اقدام کافی نیست.');s.gold-=18;s.regions[i].trust=clamp(s.regions[i].trust+12);s.regions[i].unrest=clamp(s.regions[i].unrest-10);change('unity',4);note('در '+s.regions[i].name+' طرح خدمات عمومی اجرا شد.','goodlog')}
+function dialogueRegion(i){const r=s.regions[i];r.trust=clamp(r.trust+8);r.unrest=clamp(r.unrest-9);change('trust',2);change('unity',3);note('گفت‌وگوی سازنده با نمایندگان '+r.name+' برگزار شد.','goodlog')}
+function reintegrate(i){const r=s.regions[i];if(s.gold<30)return toast('برای بستهٔ بازسازی و خدمات، ۳۰ سکه لازم است.');s.gold-=30;r.seceded=false;r.unrest=clamp(r.unrest-28);r.trust=clamp(r.trust+18);change('unity',12);change('gov',4);note('توافق بازگشت '+r.name+' با تضمین خدمات و اختیارات محلی امضا شد.','goodlog')}
+$('tax').onclick=()=>{s.gold+=30;change('trust',-2);note('مالیات جمع‌آوری شد؛ خزانه تقویت شد، اما بخشی از مردم ناراضی شدند.','warn')};
+$('harvest').onclick=()=>{if(s.gold<8)return toast('۸ سکه برای توسعهٔ کشاورزی لازم است.');s.gold-=8;s.food+=25;note('تولید کشاورزی افزایش یافت و آذوقه ذخیره شد.','goodlog')};
+$('festival').onclick=()=>{if(s.gold<20)return toast('۲۰ سکه برای جشن لازم است.');s.gold-=20;change('trust',5);change('unity',2);note('جشن همبستگی برگزار شد؛ مردم استقبال کردند.','goodlog')};
+$('govFair').onclick=()=>{change('gov',12);change('unity',7);change('tension',-8);s.gold=Math.max(0,s.gold-10);note('توافق بودجه‌ای منصفانه امضا شد؛ اعتماد دولت و استان‌ها افزایش یافت.','goodlog')};
+$('govAutonomy').onclick=()=>{change('gov',5);change('unity',9);change('tension',-10);s.regions.forEach(r=>{r.trust=clamp(r.trust+5);r.unrest=clamp(r.unrest-7)});note('اختیارات محلی بیشتری پذیرفته شد؛ استان‌ها احساس مشارکت بیشتری دارند.','goodlog')};
+$('govReject').onclick=()=>{change('gov',-15);change('unity',-9);change('tension',15);s.regions.forEach(r=>r.unrest=clamp(r.unrest+12));note('مذاکره بدون توافق پایان یافت؛ تنش میان مرکز و استان‌ها بالا رفت.','warn')};
+$('peopleListen').onclick=()=>{change('trust',11);change('unity',5);change('tension',-5);s.regions.forEach(r=>{r.trust=clamp(r.trust+5);r.unrest=clamp(r.unrest-6)});note('به خواسته‌های مردم گوش داده شد و تعهدهای مشخص ثبت شدند.','goodlog')};
+$('peoplePlan').onclick=()=>{change('trust',6);change('unity',3);change('tension',-2);note('برنامهٔ خدماتی با زمان‌بندی روشن ارائه شد.','goodlog')};
+$('peopleIgnore').onclick=()=>{change('trust',-13);change('unity',-7);change('tension',12);s.regions.forEach(r=>r.unrest=clamp(r.unrest+10));note('بی‌توجهی به درخواست‌های شهروندان، نارضایتی را افزایش داد.','warn')};
+$('passDay').onclick=()=>{s.day++;s.gold+=12;s.food-=8;if(s.food<0){s.food=0;change('trust',-6);change('tension',5);note('کمبود آذوقه به اعتماد عمومی آسیب زد.','warn')}s.regions.forEach(r=>{if(r.unrest>65&&!r.seceded){r.seceded=true;change('unity',-18);note('⚠️ '+r.name+' پس از افزایش تنش، اعلام جدایی کرد. برای بازگشت، باید از راه گفت‌وگو و بازسازی توافق کنی.','warn')}else if(!r.seceded&&r.unrest>40){r.unrest=clamp(r.unrest+3)}});if(s.day>30){s.day=30;toast('فصل اول به پایان رسید.');}else note('روز تازه آغاز شد؛ درآمد پایه به خزانه افزوده شد.');if(s.trust<25)note('هشدار: اعتماد عمومی بسیار پایین است.','warn');render()};
+$('resetBtn').onclick=()=>{if(confirm('تمام پیشرفت این بازی پاک و از ابتدا شروع شود؟')){s=initial();note('کشور تازه‌ای ساخته شد.')}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+render();note('به آذرگان خوش آمدی. تصمیم‌هایت مسیر کشور را شکل می‌دهند.');
+</script></body></html>
