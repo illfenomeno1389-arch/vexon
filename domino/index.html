@@ -26,14 +26,14 @@ function render(){ $('#cpuCount').textContent=cpu.length;$('#myCount').textConte
 }
 function canPlay(t){if(!chain.length)return true;let l=chain[0][0],r=chain[chain.length-1][1];return t[0]===l||t[1]===l||t[0]===r||t[1]===r}
 function orient(t,side){if(!chain.length){chain=[t.slice()];return}let l=chain[0][0],r=chain[chain.length-1][1];if(side==='left'){if(t[1]===l)chain.unshift(t.slice());else chain.unshift([t[1],t[0]])}else{if(t[0]===r)chain.push(t.slice());else chain.push([t[1],t[0]])}}
-function place(t){if(!chain.length){orient(t,'right');return true}let l=chain[0][0],r=chain[chain.length-1][1];if(t[0]===r||t[1]===r){orient(t,'right');return true}if(t[0]===l||t[1]===l){orient(t,'left');return true}return false}
+function place(t,side){if(!chain.length){orient(t,'right');return true}let l=chain[0][0],r=chain[chain.length-1][1];if(side==='left'&&(t[0]===l||t[1]===l)){orient(t,'left');return true}if(side==='right'&&(t[0]===r||t[1]===r)){orient(t,'right');return true}if(t[0]===r||t[1]===r){orient(t,'right');return true}if(t[0]===l||t[1]===l){orient(t,'left');return true}return false}
 function legalSides(t){if(!chain.length)return ['right'];let a=[];if(t[0]===chain[0][0]||t[1]===chain[0][0])a.push('left');if(t[0]===chain[chain.length-1][1]||t[1]===chain[chain.length-1][1])a.push('right');return a}
 function message(s){$('#message').textContent=s}
 function end(winner,why){ended=true;render();message(winner+' برنده شد! '+why)}
 function checkEnd(){if(!me.length){end('شما','تمام مهره‌هایت را بازی کردی.');return true}if(!cpu.length){end('رایانه','تمام مهره‌هایش را بازی کرد.');return true}if(passes>=2&&stock.length===0){let a=points(me),b=points(cpu);end(a<b?'شما':b<a?'رایانه':'مساوی','بازی قفل شد؛ امتیاز شما '+a+' و امتیاز رایانه '+b+' است.');return true}return false}
-function playMe(i){if(turn!=='me'||ended)return;let t=me[i],sides=legalSides(t);if(!sides.length)return;let side=sides.length===1?sides[0]:confirm('برای گذاشتن مهره در سمت چپ OK و برای سمت راست Cancel را بزن.')?'left':'right';me.splice(i,1);place(t);passes=0;turn='cpu';render();if(checkEnd())return;message('نوبت رایانه است…');setTimeout(cpuTurn,650)}
+function playMe(i){if(turn!=='me'||ended)return;let t=me[i],sides=legalSides(t);if(!sides.length)return;let side=sides.length===1?sides[0]:confirm('برای گذاشتن مهره در سمت چپ OK و برای سمت راست Cancel را بزن.')?'left':'right';me.splice(i,1);place(t,side);passes=0;turn='cpu';render();if(checkEnd())return;message('نوبت رایانه است…');setTimeout(cpuTurn,650)}
 function cpuTurn(){if(ended)return;let choices=[];cpu.forEach((t,i)=>legalSides(t).forEach(side=>choices.push({i,t,side,score:t[0]+t[1]+(t[0]===t[1]?2:0)})));
- if(choices.length){choices.sort((a,b)=>b.score-a.score);let c=choices[0];cpu.splice(c.i,1);place(c.t);passes=0;message('رایانه مهره '+c.t[0]+'|'+c.t[1]+' را بازی کرد.');turn='me';render();if(!checkEnd())message('نوبت شماست.');return}
+ if(choices.length){choices.sort((a,b)=>b.score-a.score);let c=choices[0];cpu.splice(c.i,1);place(c.t,c.side);passes=0;message('رایانه مهره '+c.t[0]+'|'+c.t[1]+' را بازی کرد.');turn='me';render();if(!checkEnd())message('نوبت شماست.');return}
  if(stock.length){cpu.push(stock.pop());message('رایانه از بانک مهره برداشت.');setTimeout(cpuTurn,400);return}
  passes++;turn='me';render();if(!checkEnd())message('رایانه مهره قابل بازی ندارد؛ نوبت شماست.');
 }
